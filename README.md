@@ -1,6 +1,6 @@
 # Chart Tab Count
 
-Chart Tab Count is a Chrome extension that tracks the number of open tabs and allows you to visualize this data in a chart. It provides insights into your browsing habits and helps you manage your tab usage effectively.
+Chart Tab Count is a Chrome extension that tracks the number of open tabs and allows you to visualize this data in a chart.
 
 ## How To Install
 
