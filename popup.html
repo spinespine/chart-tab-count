@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Chart Tab Count</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app">
+
+    <header>
+      <h1>Chart Tab Count</h1>
+      <button id="open-debug" title="Open Debug Panel">⚙</button>
+    </header>
+
+    <section id="status">
+      <div class="stat">
+        <span class="label">Open now</span>
+        <span class="value" id="current-count">—</span>
+      </div>
+      <button id="log-now">Log Now</button>
+    </section>
+
+    <section id="chart-section">
+      <div class="chart-heading">
+        <h2>Chart</h2>
+        <button id="refresh-chart" title="Refresh chart">&#x21BA;</button>
+      </div>
+      <div class="range-inputs">
+        <div class="input-group">
+          <label for="start-time">From</label>
+          <input type="datetime-local" id="start-time">
+        </div>
+        <div class="input-group">
+          <label for="end-time">To</label>
+          <input type="datetime-local" id="end-time">
+        </div>
+        <button id="show-chart">Chart</button>
+      </div>
+      <div id="chart-wrapper">
+        <canvas id="chart"></canvas>
+      </div>
+      <div id="chart-stats"></div>
+    </section>
+
+    <section id="recent-section">
+      <h2>Recent Logs</h2>
+      <ul id="recent-logs"></ul>
+    </section>
+
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

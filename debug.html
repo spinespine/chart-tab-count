@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chart Tab Count</title>
+  <link rel="stylesheet" href="debug.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <h1>Chart Tab Count<span class="badge-debug">Debug</span></h1>
+    </div>
+    <div class="header-actions">
+      <button id="import-json" class="btn btn-secondary">Import JSON</button>
+      <input type="file" id="import-file-input" accept=".json,application/json" style="display:none">
+      <button id="export-json" class="btn btn-secondary">Export JSON</button>
+      <button id="clear-all" class="btn btn-danger">Clear All</button>
+    </div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-label">Total Entries</span>
+      <span class="stat-value" id="stat-count">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Storage Used</span>
+      <span class="stat-value" id="stat-storage">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">First Entry</span>
+      <span class="stat-value" id="stat-first">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Last Entry</span>
+      <span class="stat-value" id="stat-last">—</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">All-time Avg</span>
+      <span class="stat-value" id="stat-avg">—</span>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- Chart -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="chart-heading-debug">
+          <h2>Chart</h2>
+          <button id="refresh-chart" class="btn-refresh-chart" title="Refresh chart">&#x21BA;</button>
+        </div>
+        <div class="panel-header-right">
+          <div class="chart-controls">
+            <label for="chart-start">From</label>
+            <input type="datetime-local" id="chart-start">
+            <label for="chart-end">To</label>
+            <input type="datetime-local" id="chart-end">
+            <button id="show-chart" class="btn btn-sm btn-primary">Chart</button>
+          </div>
+        </div>
+      </div>
+      <div id="debug-chart-wrapper">
+        <canvas id="debug-chart"></canvas>
+      </div>
+      <div id="debug-chart-stats"></div>
+    </section>
+
+    <!-- Add Entry -->
+    <section class="panel" id="add-entry-section">
+      <div class="panel-header">
+        <h2>Add Log Entry</h2>
+        <button id="toggle-add-form" class="btn btn-sm btn-primary">+ Add Entry</button>
+      </div>
+      <div id="add-form" class="add-form hidden">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="add-timestamp">Date &amp; Time</label>
+            <input type="datetime-local" id="add-timestamp">
+          </div>
+          <div class="form-group">
+            <label for="add-count">Tab Count</label>
+            <input type="number" id="add-count" min="0" max="9999" placeholder="e.g. 25">
+          </div>
+          <div class="form-group form-actions-group">
+            <label>&nbsp;</label>
+            <div class="form-actions">
+              <button id="add-entry-btn" class="btn btn-primary">Add</button>
+              <button id="cancel-add" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Log Table -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Log Entries</h2>
+        <div class="panel-header-right">
+          <input type="text" id="search-logs" class="search-input" placeholder="Filter…">
+          <span id="filtered-count" class="filtered-count"></span>
+        </div>
+      </div>
+      <div class="table-wrapper">
+        <table id="logs-table">
+          <thead>
+            <tr>
+              <th>Date / Time</th>
+              <th>Tabs</th>
+              <th>Source</th>
+              <th>ID</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="logs-tbody">
+            <tr><td colspan="5" class="empty">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Raw Storage -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Raw Storage (chrome.storage.local)</h2>
+        <button id="toggle-raw" class="btn btn-sm btn-secondary">Show</button>
+      </div>
+      <div id="raw-storage" class="hidden">
+        <pre id="raw-json"></pre>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="debug.js"></script>
+</body>
+</html>
